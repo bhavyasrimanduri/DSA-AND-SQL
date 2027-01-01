@@ -1,15 +1,19 @@
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        int n=nums.size();
-       unordered_map<int,int> mp;
-       for(int i=0;i<n;i++){
-        int complement=target-nums[i];
-        if(mp.find(complement) != mp.end()){
-            return {mp[complement],i};
+        unordered_map<int,int>freq;
+        for(int i=0;i<nums.size();i++){
+            freq[nums[i]]=i;
         }
-        mp[nums[i]]=i;
-       }
-       return {-1,-1};
+        for(int i=0;i<nums.size();i++){
+            int diff=target-nums[i];
+            if(freq.find(diff)!=freq.end()){
+                if(i==freq[diff]){
+                    continue;
+                }
+                return {i,freq[diff]};
+            }
+        }
+        return {};
     }
 };
