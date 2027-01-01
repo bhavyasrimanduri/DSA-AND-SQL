@@ -10,7 +10,7 @@ public:
             freq2[ch]++;
         }
         for(int i=0;ransomNote[i]!='\0';i++){
-            if(!(freq2[ransomNote[i]]>=freq1[ransomNote[i]])){
+            if(freq2[ransomNote[i]]<freq1[ransomNote[i]]){
                 return false;
             }
         }
